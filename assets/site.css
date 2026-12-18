@@ -491,7 +491,7 @@ html.rv [data-reveal].in{animation:sx-up .8s var(--rd,0ms) cubic-bezier(.2,.7,.2
 .sp-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
 .sp-card{display:flex;flex-direction:column;align-items:flex-start;padding:26px 28px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px #efe9f9,0 14px 34px #4b2a8a10}
 .sp-card .dx-sic{margin:0 0 16px}
-.dx-main.doc .sp-card h3{margin:0 0 8px;font-size:1.3rem;font-weight:800;color:#17122e}
+.dx-main.doc .sp-card h3,.dx-main.doc .dx-body .sp-card h2,.dx-main.doc .sp-card h2{margin:0 0 8px;font-size:1.3rem;font-weight:800;color:#17122e;letter-spacing:normal;line-height:1.65}
 .dx-main.doc .sp-card p{margin:0 0 18px;font-size:1.02rem;line-height:1.6;color:#3d3753}
 .sp-card .dx-b1{margin-top:auto;height:50px;padding:0 28px}
 .dx-main .sp-card a.dx-b1{color:#fff;text-decoration:none}
@@ -568,3 +568,9 @@ img.sk:not([height]){aspect-ratio:16/10;width:100%}
 .px-extra{margin-top:14px;padding:12px 14px;border-radius:14px;background:#f5f0ff;line-height:1.55}
 @media(max-width:700px){.dx-art{display:none}}
 @media(max-width:600px){.lp-brand{font-size:0;gap:0}.lp-brand svg{width:38px;height:38px}.lp-right{gap:8px;flex-wrap:nowrap}.lp-lang summary>span{display:none}.lp-right .lp-cta{display:inline-flex;height:40px;padding:0 14px;font-size:14.5px;gap:6px;box-shadow:none}.lp-right .lp-cta svg{display:none}.lp-links{flex-wrap:nowrap;overflow:visible;justify-content:space-between;gap:0}.lp-links>a:first-child{display:none}.lp-links>a,.lp-menu summary{height:36px;padding:0 6px;font-size:13.5px;gap:3px}.lp-menu summary svg{width:12px;height:12px}}
+/* Header on small laptops (901–1320 px): tighter spacing so "Try it free" stays on screen in every language */
+@media (min-width:901px) and (max-width:1320px){header .lp-nav{padding-inline:24px;gap:12px}header .lp-brand{font-size:26px}header .lp-brand svg{width:42px;height:42px}header .lp-links{gap:2px;font-size:15.5px}header .lp-links>a,header .lp-menu summary{padding:0 12px}header .lp-right{gap:8px}header .lp-lang summary{font-size:15.5px;padding:8px 6px}header .lp-cta{padding:0 18px;font-size:15.5px;gap:8px;height:46px}header .lp-links>a:first-child{display:none}}
+@media (min-width:901px) and (max-width:1100px){header .lp-lang summary>span{display:none}}
+@media (min-width:901px) and (max-width:980px){header .lp-nav{padding-inline:18px;gap:8px}header .lp-links>a,header .lp-menu summary{padding:0 9px}}
+/* Pricing cards: the "For … Cloud" tag goes under the product name when the card is narrow */
+@media (max-width:1100px){.pr-head{flex-direction:column;align-items:flex-start;gap:10px}}
