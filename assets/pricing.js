@@ -15,6 +15,9 @@
   var count = document.getElementById('users');
   var error = document.getElementById('count-error');
   var usd = new Intl.NumberFormat(page.dataset.locale, { style: 'currency', currency: 'USD' });
+  var subs = [].slice.call(document.querySelectorAll('.pr-sub'));
+  subs.forEach(function (s) { s.setAttribute('data-free-text', s.textContent); });
+  var whole = new Intl.NumberFormat(page.dataset.locale);
   function update() {
     var valid = count.validity.valid && Number.isInteger(count.valueAsNumber);
     error.hidden = valid;
@@ -22,6 +25,9 @@
     Object.keys(rates).forEach(function (app) {
       var cents = valid ? monthlyCents(count.valueAsNumber, rates[app]) : null;
       document.getElementById(app + '-price').textContent = cents === null ? '—' : cents === 0 ? page.dataset.free : usd.format(cents / 100) + page.dataset.month;
+    });
+    subs.forEach(function (s) {
+      s.textContent = valid && count.valueAsNumber > 10 && page.dataset.sub ? page.dataset.sub.replace('{n}', whole.format(count.valueAsNumber)) : s.getAttribute('data-free-text');
     });
   }
   count.addEventListener('input', update);
